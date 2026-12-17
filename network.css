@@ -29,7 +29,7 @@
 }
 .nt-tools {
   display: grid;
-  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr) auto;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr) auto auto;
   align-items: end;
   gap: 12px 16px;
   padding: 20px 24px 15px;
@@ -71,6 +71,8 @@
 
 .nt-run:hover { background: #9effcd; }
 .nt-run:disabled { opacity: .58; cursor: default; }
+.nt-terminal { min-height: 45px; gap: 9px; padding: 9px 15px; font-size: .9rem; }
+.nt-terminal span { color: var(--nt-mint); font: 700 1rem var(--mono); }
 
 .nt-custom {
   grid-column: 1 / -1;
@@ -413,6 +415,7 @@
 .nt-neighbors li[data-state="down"] { color: var(--nt-down); }
 .nt-device-state[data-state="backup"] { color: var(--nt-backup); }
 .nt-inspector p.nt-device-context { margin-top: 4px; color: var(--nt-cyan); font-size: .75rem; }
+.nt-inspector p.nt-device-address { font: .79rem/1.5 var(--mono); color: var(--nt-mint); overflow-wrap: anywhere; }
 .nt-inspector p.nt-neighbor-heading { margin-top: 11px; color: var(--nt-text); font-size: .74rem; font-weight: 650; }
 .nt-neighbors { margin-top: 5px; }
 .nt-neighbors li[data-state="down"] { border-style: dashed; border-color: #9a6c5c; }
@@ -422,6 +425,10 @@
 @media (max-width: 1100px) {
   .nt-jump { display: grid; min-width: 140px; width: min(100%, 160px); }
   .nt-tools, .nt-map-head, .nt-incident, .nt-readouts section { padding-inline: 17px; }
+}
+
+@media (max-width: 1050px) {
+  .nt-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 670px) {

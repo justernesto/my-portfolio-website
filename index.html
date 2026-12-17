@@ -17,13 +17,14 @@
   <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
   <link rel="stylesheet" href="showcase.css?v=5">
-  <link rel="stylesheet" href="network.css?v=5">
-  <script src="network-model.js" defer></script>
+  <link rel="stylesheet" href="network.css?v=6">
+  <script src="network-model.js?v=6" defer></script>
+  <script src="network-diagnostics.js" defer></script>
   <script src="portfolio.js?v=5" defer></script>
-  <script src="network.js?v=5" defer></script>
-  <script src="terminal.js" defer></script>
+  <script src="network.js?v=6" defer></script>
+  <script src="terminal.js?v=6" defer></script>
   <noscript>
     <style>
       .js-only, [data-open], .work-controls, #motion-toggle, .menu-toggle, .toolkit-tabs, .nt-tools, .nt-incident, .nt-map-head, .nt-scroll, .nt-readouts { display: none !important; }
@@ -185,7 +186,7 @@
         <div>
           <p class="eyebrow">Interactive simulation</p>
           <h2 id="network-lab-title">Network lab<span class="accent">.</span></h2>
-          <p>Trace a packet across four fictional sites. Inspect any of the 30 devices or take a link offline to see where traffic goes.</p>
+          <p>Trace a packet across four fictional sites, then open the terminal to test connectivity and DNS from any of the 30 devices.</p>
         </div>
         <button class="button secondary js-only" type="button" data-nt-example>Try a WAN outage <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
       </div>
@@ -200,6 +201,7 @@
             <select id="nt-preset" data-nt-preset disabled></select>
           </div>
           <button class="nt-run" data-nt-run type="button" disabled>Run trace</button>
+          <button class="button secondary js-only nt-terminal" aria-haspopup="dialog" type="button"><span aria-hidden="true">&gt;_</span> Open terminal</button>
           <details class="nt-custom" data-nt-custom>
             <summary>Choose source and destination</summary>
             <div class="nt-custom-grid">
@@ -252,12 +254,14 @@
               <span class="nt-device-state" data-nt-device-state></span>
             </div>
             <p class="nt-device-context" data-nt-device-context></p>
+            <p class="nt-device-address" data-nt-device-address></p>
             <p data-nt-device-detail>Select a device on the map for its role, status, and links.</p>
             <p class="nt-sr-only" data-nt-device-announcement role="status"></p>
             <div data-nt-neighbor-list hidden>
               <p class="nt-neighbor-heading">Direct connections</p>
               <ul class="nt-neighbors" data-nt-neighbors></ul>
             </div>
+            <button type="button" class="text-button" data-nt-ping aria-haspopup="dialog">Ping this device in the terminal</button>
           </section>
         </div>
         <noscript><p class="nt-static">This simulation needs JavaScript. The four sites share redundant WAN paths, with local switching and centralized services in the data center.</p></noscript>
@@ -335,24 +339,41 @@
 
   <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">PROJECT NOTES</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body"><p id="dialog-status" class="dialog-status"></p><h2 id="dialog-title"></h2><p id="dialog-intro" class="dialog-intro"></p><div id="dialog-tags" class="tags"></div><div id="dialog-sections"></div><div id="dialog-links" class="dialog-links"></div></div></dialog>
 
-  <dialog id="terminal" aria-labelledby="terminal-title">
+  <dialog id="terminal" aria-labelledby="terminal-title" aria-describedby="terminal-info">
     <div class="dialog-top">
       <h2 id="terminal-title"><span aria-hidden="true">&gt;_</span> Portfolio terminal</h2>
+      <span class="terminal-mode" id="terminal-info">Simulated lab</span>
       <button class="icon-button" type="button" aria-label="Close terminal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
     <div class="terminal-body">
-      <p>Choose a command or type <strong>help</strong> to get started.</p>
-      <div class="commands" aria-label="Quick commands" role="group">
-        <button type="button">whoami</button>
-        <button type="button">projects</button>
-        <button type="button">trace</button>
-        <button type="button">experience</button>
-        <button type="button">contact</button>
+      <div class="terminal-controls">
+        <div>
+          <label for="term-from">Source</label>
+          <select id="term-from" aria-describedby="term-source-ip"></select>
+          <span id="term-source-ip"></span>
+        </div>
+        <div>
+          <label for="term-to">Target</label>
+          <select id="term-to" aria-describedby="term-target-ip"></select>
+          <span id="term-target-ip"></span>
+        </div>
+        <div class="term-scenario">
+          <label for="term-scenario">Scenario</label>
+          <select id="term-scenario"></select>
+        </div>
+      </div>
+      <div class="commands" aria-label="Network commands" role="group">
+        <button type="button" data-command="ping">ping</button>
+        <button type="button" data-command="traceroute">traceroute</button>
+        <button type="button" data-command="nslookup">nslookup</button>
+        <button type="button" data-command="hosts">hosts</button>
+        <button type="button" data-command="help">help</button>
+        <button type="button" data-command="clear">clear</button>
       </div>
       <div class="terminal-log" role="log" aria-label="Command history" tabindex="0"></div>
       <form id="terminal-form">
-        <label for="command">ernesto<span>@portfolio</span> ~ $</label>
-        <input type="text" id="command" aria-label="Portfolio command" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="50">
+        <label for="command"><span id="term-prompt"></span> $</label>
+        <input type="text" id="command" aria-label="Portfolio command" placeholder="Type a command or help" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="100" enterkeyhint="go">
         <button type="submit" aria-label="Run command">↵</button>
       </form>
     </div>

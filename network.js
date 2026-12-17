@@ -5,8 +5,7 @@
   const model = window.PortfolioNetworkModel;
   if (!lab || !model) return;
 
-  const { sites, devices, links, scenarios, presets, trace } = model;
-  const byId = new Map(devices.map((device) => [device.id, device]));
+  const { sites, devices, byId, links, scenarios, presets, trace } = model;
   const siteById = new Map(sites.map((site) => [site.id, site]));
   const devicesBySite = new Map(sites.map((site) => [
     site.id, devices.filter((device) => device.site === site.id),
@@ -30,6 +29,7 @@
   const deviceTitle = lab.querySelector('[data-nt-device-title]');
   const deviceState = lab.querySelector('[data-nt-device-state]');
   const deviceContext = lab.querySelector('[data-nt-device-context]');
+  const deviceAddress = lab.querySelector('[data-nt-device-address]');
   const deviceDetail = lab.querySelector('[data-nt-device-detail]');
   const deviceAnnouncement = lab.querySelector('[data-nt-device-announcement]');
   const neighborList = lab.querySelector('[data-nt-neighbors]');
@@ -93,6 +93,7 @@
     node.tabIndex = -1;
     node.dataset.device = device.id;
     node.dataset.kind = device.kind;
+    node.title = device.fqdn + ' · ' + device.ip;
     node.setAttribute('aria-pressed', 'false');
     node.setAttribute('aria-controls', 'nt-device-inspector');
     node.setAttribute('aria-label', `${labelFor(device.id)}, ${role}`);
@@ -204,6 +205,7 @@
     const [, role] = roles[device.kind] || ['', 'Network device'];
     const [state, stateLabel] = statusOf(device);
     deviceTitle.textContent = device.name;
+    deviceAddress.textContent = device.fqdn + ' · ' + device.ip;
     deviceState.dataset.state = state;
     deviceState.textContent = stateLabel;
     deviceContext.textContent = `${siteById.get(device.site).name} · ${role} · ${device.segment}`;
@@ -633,16 +635,37 @@
     showTraceProgress();
   }
 
-  function demonstrateFailover() {
-    const preset = presets.find(item => item.id === 'west-app');
-    inputs.preset.value = preset.id;
-    inputs.scenario.value = 'wan-failover';
+  function selection() {
+    return { from: inputs.source.value, to: inputs.destination.value, scenario: inputs.scenario.value };
+  }
+
+  function syncPreset() {
+    const matching = presets.find(({ from, to }) => (
+      from === inputs.source.value && to === inputs.destination.value
+    ));
+    inputs.preset.value = matching ? matching.id : 'custom';
+  }
+
+  // Both views use the lab controls as the single source of the active route and scenario.
+  function configure(next) {
+    const current = selection();
+    if (next.from === current.from && next.to === current.to && next.scenario === current.scenario) return;
+    inputs.source.value = next.from;
+    inputs.destination.value = next.to;
+    inputs.scenario.value = next.scenario;
+    syncPreset();
+    if (inputs.preset.value === 'custom') lab.querySelector('[data-nt-custom]').open = true;
+    if (current.scenario !== next.scenario) refreshScenario();
+    else resetTrace();
+  }
+
+  function showTrace(route) {
+    configure(route);
     inputs.site.value = '';
-    lab.querySelector('[data-nt-custom]').open = false;
-    usePreset(preset);
-    selectDevice(preset.from);
-    setFocusableDevice(preset.from);
-    refreshScenario();
+    lab.querySelector('[data-nt-custom]').open = inputs.preset.value === 'custom';
+    selectDevice(route.from);
+    setFocusableDevice(route.from);
+    centerSite(byId.get(route.from).site, false);
     scroller.focus({ preventScroll: true });
     lab.querySelector('.nt-map-head').scrollIntoView({ block: 'start' });
     runTrace();
@@ -662,16 +685,15 @@
   });
   for (const input of [inputs.source, inputs.destination]) {
     input.addEventListener('change', () => {
-      const matching = presets.find(({ from, to }) => (
-        inputs.source.value === from && inputs.destination.value === to
-      ));
-      inputs.preset.value = matching ? matching.id : 'custom';
+      syncPreset();
       resetTrace();
     });
   }
   inputs.site.addEventListener('change', () => jumpToSite(inputs.site.value));
   inputs.run.addEventListener('click', runTrace);
-  document.querySelector('[data-nt-example]').addEventListener('click', demonstrateFailover);
+  const outageExample = { ...presets.find(item => item.id === 'west-app'), scenario: 'wan-failover' };
+  document.querySelector('[data-nt-example]').addEventListener('click', () => showTrace(outageExample));
+  window.PortfolioNetworkLab = { selection, configure, showTrace, outageExample, get selectedDevice() { return selectedDevice; } };
   map.addEventListener('keydown', moveFocus);
   if ('ResizeObserver' in window) new ResizeObserver(invalidateLayout).observe(map);
   window.addEventListener('resize', invalidateLayout);

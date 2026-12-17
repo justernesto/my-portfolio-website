@@ -10,41 +10,56 @@
   ];
 
   const devices = [
-    { id: 'wan-primary', site: 'wan', name: 'Primary WAN', kind: 'wan', tier: 0, segment: 'Preferred transport', description: 'Carries inter-site traffic in the healthy state. Each site connects through its own circuit.' },
-    { id: 'wan-backup', site: 'wan', name: 'Backup WAN', kind: 'wan', tier: 0, segment: 'Secondary transport', description: 'Provides a separate path between sites if a primary circuit is unavailable.' },
+    { id: 'wan-primary', host: 'wan-primary', ip: '10.255.0.1', site: 'wan', name: 'Primary WAN', kind: 'wan', tier: 0, segment: 'Preferred transport', description: 'Carries inter-site traffic in the healthy state. Each site connects through its own circuit.' },
+    { id: 'wan-backup', host: 'wan-backup', ip: '10.255.0.2', site: 'wan', name: 'Backup WAN', kind: 'wan', tier: 0, segment: 'Secondary transport', description: 'Provides a separate path between sites if a primary circuit is unavailable.' },
 
-    { id: 'hq-edge', site: 'hq', name: 'HQ firewall', kind: 'firewall', tier: 1, segment: 'WAN edge', description: 'Connects the campus to both WAN transports and provides a policy boundary between the campus and external routes.' },
-    { id: 'hq-core', site: 'hq', name: 'Campus core', kind: 'core', tier: 2, segment: 'Campus backbone', description: 'Aggregates the wired and wireless access switches and provides the campus routing layer.' },
-    { id: 'hq-office-switch', site: 'hq', name: 'Office access', kind: 'switch', tier: 3, segment: 'Staff and voice VLANs', description: 'Brings desktops and phones onto separate logical networks over the same access switch.' },
-    { id: 'hq-wireless-switch', site: 'hq', name: 'Wireless access', kind: 'switch', tier: 3, segment: 'Wireless uplinks', description: 'Powers the campus access point and carries the wireless network segments back to the campus core.' },
-    { id: 'hq-laptop', site: 'hq', name: 'Staff laptop', kind: 'endpoint', tier: 4, segment: 'Staff VLAN', description: 'A corporate endpoint used to verify the path from campus to shared services.' },
-    { id: 'hq-phone', site: 'hq', name: 'Desk phone', kind: 'phone', tier: 4, segment: 'Voice VLAN', description: 'An IP phone placed on a dedicated voice segment so voice traffic can be managed separately.' },
-    { id: 'hq-ap', site: 'hq', name: 'Campus AP', kind: 'ap', tier: 4, segment: 'Staff and guest Wi-Fi', description: 'Provides wireless access and maps the staff and guest SSIDs to separate logical segments.' },
+    { id: 'hq-edge', host: 'hq-edge', ip: '10.10.0.1', site: 'hq', name: 'HQ firewall', kind: 'firewall', tier: 1, segment: 'WAN edge', description: 'Connects the campus to both WAN transports and provides a policy boundary between the campus and external routes.' },
+    { id: 'hq-core', host: 'hq-core', ip: '10.10.0.2', site: 'hq', name: 'Campus core', kind: 'core', tier: 2, segment: 'Campus backbone', description: 'Aggregates the wired and wireless access switches and provides the campus routing layer.' },
+    { id: 'hq-office-switch', host: 'hq-office', ip: '10.10.0.3', site: 'hq', name: 'Office access', kind: 'switch', tier: 3, segment: 'Staff and voice VLANs', description: 'Brings desktops and phones onto separate logical networks over the same access switch.' },
+    { id: 'hq-wireless-switch', host: 'hq-wireless', ip: '10.10.0.4', site: 'hq', name: 'Wireless access', kind: 'switch', tier: 3, segment: 'Wireless uplinks', description: 'Powers the campus access point and carries the wireless network segments back to the campus core.' },
+    { id: 'hq-laptop', host: 'hq-laptop', ip: '10.10.10.10', site: 'hq', name: 'Staff laptop', kind: 'endpoint', tier: 4, segment: 'Staff VLAN', description: 'A corporate endpoint used to verify the path from campus to shared services.' },
+    { id: 'hq-phone', host: 'hq-phone', ip: '10.10.20.10', site: 'hq', name: 'Desk phone', kind: 'phone', tier: 4, segment: 'Voice VLAN', description: 'An IP phone placed on a dedicated voice segment so voice traffic can be managed separately.' },
+    { id: 'hq-ap', host: 'hq-ap', ip: '10.10.0.5', site: 'hq', name: 'Campus AP', kind: 'ap', tier: 4, segment: 'Staff and guest Wi-Fi', description: 'Provides wireless access and maps the staff and guest SSIDs to separate logical segments.' },
 
-    { id: 'west-edge', site: 'west', name: 'West router', kind: 'router', tier: 1, segment: 'Dual WAN edge', description: 'Uses the primary WAN in the healthy state and the secondary transport when its preferred circuit fails.' },
-    { id: 'west-distribution', site: 'west', name: 'West distribution', kind: 'core', tier: 2, segment: 'Branch backbone', description: 'Aggregates branch VLANs and forwards traffic upstream to the West router.' },
-    { id: 'west-access', site: 'west', name: 'West access', kind: 'switch', tier: 3, segment: 'Wired and wireless access', description: 'Connects the local workstation, printer, and access point to the branch network.' },
-    { id: 'west-workstation', site: 'west', name: 'Workstation', kind: 'endpoint', tier: 4, segment: 'Staff VLAN', description: 'Represents the West Branch user connecting to the shared business application.' },
-    { id: 'west-ap', site: 'west', name: 'West AP', kind: 'ap', tier: 4, segment: 'Branch Wi-Fi', description: 'Provides local wireless access through its uplink to the branch access switch.' },
-    { id: 'west-printer', site: 'west', name: 'Network printer', kind: 'printer', tier: 4, segment: 'Printer VLAN', description: 'Sits on a separate device segment from staff workstations.' },
+    { id: 'west-edge', host: 'west-edge', ip: '10.20.0.1', site: 'west', name: 'West router', kind: 'router', tier: 1, segment: 'Dual WAN edge', description: 'Uses the primary WAN in the healthy state and the secondary transport when its preferred circuit fails.' },
+    { id: 'west-distribution', host: 'west-dist', ip: '10.20.0.2', site: 'west', name: 'West distribution', kind: 'core', tier: 2, segment: 'Branch backbone', description: 'Aggregates branch VLANs and forwards traffic upstream to the West router.' },
+    { id: 'west-access', host: 'west-access', ip: '10.20.0.3', site: 'west', name: 'West access', kind: 'switch', tier: 3, segment: 'Wired and wireless access', description: 'Connects the local workstation, printer, and access point to the branch network.' },
+    { id: 'west-workstation', host: 'west-pc', ip: '10.20.10.10', site: 'west', name: 'Workstation', kind: 'endpoint', tier: 4, segment: 'Staff VLAN', description: 'Represents the West Branch user connecting to the shared business application.' },
+    { id: 'west-ap', host: 'west-ap', ip: '10.20.0.4', site: 'west', name: 'West AP', kind: 'ap', tier: 4, segment: 'Branch Wi-Fi', description: 'Provides local wireless access through its uplink to the branch access switch.' },
+    { id: 'west-printer', host: 'west-printer', ip: '10.20.20.10', site: 'west', name: 'Network printer', kind: 'printer', tier: 4, segment: 'Printer VLAN', description: 'Sits on a separate device segment from staff workstations.' },
 
-    { id: 'east-edge', site: 'east', name: 'East router', kind: 'router', tier: 1, segment: 'Dual WAN edge', description: 'Connects the East Branch to both transports. Losing both circuits isolates the branch from the other sites.' },
-    { id: 'east-distribution', site: 'east', name: 'East distribution', kind: 'core', tier: 2, segment: 'Branch backbone', description: 'Aggregates East Branch VLANs and forwards inter-site traffic to the edge router.' },
-    { id: 'east-access', site: 'east', name: 'East access', kind: 'switch', tier: 3, segment: 'Wired and wireless access', description: 'Connects branch staff devices, the access point, and the sales terminal.' },
-    { id: 'east-workstation', site: 'east', name: 'Workstation', kind: 'endpoint', tier: 4, segment: 'Staff VLAN', description: 'A staff endpoint that uses the central DNS and identity services across the WAN.' },
-    { id: 'east-ap', site: 'east', name: 'East AP', kind: 'ap', tier: 4, segment: 'Branch Wi-Fi', description: 'A locally powered access point. Its physical network path within the branch remains when the WAN is cut.' },
-    { id: 'east-pos', site: 'east', name: 'Sales terminal', kind: 'endpoint', tier: 4, segment: 'Point-of-sale VLAN', description: 'A sales endpoint on its own network segment. WAN isolation can interrupt its access to remote services.' },
+    { id: 'east-edge', host: 'east-edge', ip: '10.30.0.1', site: 'east', name: 'East router', kind: 'router', tier: 1, segment: 'Dual WAN edge', description: 'Connects the East Branch to both transports. Losing both circuits isolates the branch from the other sites.' },
+    { id: 'east-distribution', host: 'east-dist', ip: '10.30.0.2', site: 'east', name: 'East distribution', kind: 'core', tier: 2, segment: 'Branch backbone', description: 'Aggregates East Branch VLANs and forwards inter-site traffic to the edge router.' },
+    { id: 'east-access', host: 'east-access', ip: '10.30.0.3', site: 'east', name: 'East access', kind: 'switch', tier: 3, segment: 'Wired and wireless access', description: 'Connects branch staff devices, the access point, and the sales terminal.' },
+    { id: 'east-workstation', host: 'east-pc', ip: '10.30.10.10', site: 'east', name: 'Workstation', kind: 'endpoint', tier: 4, segment: 'Staff VLAN', description: 'A staff endpoint that uses the central DNS and identity services across the WAN.' },
+    { id: 'east-ap', host: 'east-ap', ip: '10.30.0.4', site: 'east', name: 'East AP', kind: 'ap', tier: 4, segment: 'Branch Wi-Fi', description: 'A locally powered access point. Its physical network path within the branch remains when the WAN is cut.' },
+    { id: 'east-pos', host: 'east-pos', ip: '10.30.20.10', site: 'east', name: 'Sales terminal', kind: 'endpoint', tier: 4, segment: 'Point-of-sale VLAN', description: 'A sales endpoint on its own network segment. WAN isolation can interrupt its access to remote services.' },
 
-    { id: 'dc-edge', site: 'dc', name: 'Data center edge', kind: 'firewall', tier: 1, segment: 'WAN edge', description: 'Terminates both WAN transports at the data center and connects to two internal cores.' },
-    { id: 'dc-core-a', site: 'dc', name: 'Core A', kind: 'core', tier: 2, segment: 'Preferred core', description: 'The preferred forwarding path between the data center edge and the services and storage switches.' },
-    { id: 'dc-core-b', site: 'dc', name: 'Core B', kind: 'core', tier: 2, segment: 'Secondary core', description: 'Provides a second path from the edge to the services and storage switches.' },
-    { id: 'dc-services', site: 'dc', name: 'Services switch', kind: 'switch', tier: 3, segment: 'Services network', description: 'Connects the DNS, identity, and business application servers to both core switches.' },
-    { id: 'dc-storage', site: 'dc', name: 'Storage switch', kind: 'switch', tier: 3, segment: 'Backup network', description: 'Connects the backup host to the data center backbone over a dedicated network segment.' },
-    { id: 'dc-dns', site: 'dc', name: 'DNS resolver', kind: 'server', tier: 4, segment: 'Name service', description: 'Resolves internal hostnames. If it goes offline, the physical path to other services can still exist even when name lookups fail.' },
-    { id: 'dc-identity', site: 'dc', name: 'Identity server', kind: 'server', tier: 4, segment: 'Identity services', description: 'Represents the central directory used by managed devices for sign-in and identity checks.' },
-    { id: 'dc-app', site: 'dc', name: 'App server', kind: 'server', tier: 4, segment: 'Business applications', description: 'Represents an internal application reached from the campus and branch offices.' },
-    { id: 'dc-backup', site: 'dc', name: 'Backup host', kind: 'server', tier: 4, segment: 'Backup network', description: 'Represents a data protection host on a separate network attached to the storage switch.' },
+    { id: 'dc-edge', host: 'dc-edge', ip: '10.40.0.1', site: 'dc', name: 'Data center edge', kind: 'firewall', tier: 1, segment: 'WAN edge', description: 'Terminates both WAN transports at the data center and connects to two internal cores.' },
+    { id: 'dc-core-a', host: 'core-a', ip: '10.40.0.2', site: 'dc', name: 'Core A', kind: 'core', tier: 2, segment: 'Preferred core', description: 'The preferred forwarding path between the data center edge and the services and storage switches.' },
+    { id: 'dc-core-b', host: 'core-b', ip: '10.40.0.3', site: 'dc', name: 'Core B', kind: 'core', tier: 2, segment: 'Secondary core', description: 'Provides a second path from the edge to the services and storage switches.' },
+    { id: 'dc-services', host: 'services', ip: '10.40.0.4', site: 'dc', name: 'Services switch', kind: 'switch', tier: 3, segment: 'Services network', description: 'Connects the DNS, identity, and business application servers to both core switches.' },
+    { id: 'dc-storage', host: 'storage', ip: '10.40.0.5', site: 'dc', name: 'Storage switch', kind: 'switch', tier: 3, segment: 'Backup network', description: 'Connects the backup host to the data center backbone over a dedicated network segment.' },
+    { id: 'dc-dns', host: 'dns', ip: '10.40.0.10', site: 'dc', name: 'DNS resolver', kind: 'server', tier: 4, segment: 'Name service', description: 'Resolves internal hostnames. If it goes offline, the physical path to other services can still exist even when name lookups fail.' },
+    { id: 'dc-identity', host: 'identity', ip: '10.40.0.11', site: 'dc', name: 'Identity server', kind: 'server', tier: 4, segment: 'Identity services', description: 'Represents the central directory used by managed devices for sign-in and identity checks.' },
+    { id: 'dc-app', host: 'app', ip: '10.40.0.20', site: 'dc', name: 'App server', kind: 'server', tier: 4, segment: 'Business applications', description: 'Represents an internal application reached from the campus and branch offices.' },
+    { id: 'dc-backup', host: 'backup', ip: '10.40.1.30', site: 'dc', name: 'Backup host', kind: 'server', tier: 4, segment: 'Backup network', description: 'Represents a data protection host on a separate network attached to the storage switch.' },
   ];
+
+  const byId = new Map(devices.map(device => [device.id, device]));
+  const hosts = new Map();
+  for (const device of devices) {
+    device.fqdn = device.host + '.lab.test';
+    hosts.set(device.ip, device);
+    hosts.set(device.host, device);
+    hosts.set(device.id, device);
+    hosts.set(device.fqdn, device);
+    hosts.set(device.id + '.lab.test', device);
+  }
+
+  function findHost(value) {
+    return hosts.get(value.trim().toLowerCase().replace(/[.]$/, ''));
+  }
 
   // Preferred links come before backup links so equal-length routes match the healthy state.
   const links = [
@@ -165,5 +180,5 @@
     return null;
   }
 
-  window.PortfolioNetworkModel = { sites, devices, links, scenarios, presets, trace };
+  window.PortfolioNetworkModel = { sites, devices, byId, findHost, links, scenarios, presets, trace };
 })();
