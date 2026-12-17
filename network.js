@@ -264,15 +264,20 @@
     return motionPreference.matches || document.documentElement.dataset.motion === 'off';
   }
 
-  function jumpToSite(id) {
+  function centerSite(id, animate) {
     const panel = sitePanels.get(id);
     if (!panel) return;
-    const firstDevice = devicesBySite.get(id)[0];
-    const target = id === 'wan' ? buttons.get(firstDevice.id) : panel;
+    const target = id === 'wan' ? buttons.get(devicesBySite.get(id)[0].id) : panel;
     const horizontalSpace = scroller.clientWidth - target.offsetWidth;
     const left = target.getBoundingClientRect().left - map.getBoundingClientRect().left
       - Math.max(0, horizontalSpace / 2);
-    scroller.scrollTo({ left, behavior: fewerAnimations() ? 'instant' : 'smooth' });
+    scroller.scrollTo({ left, behavior: animate ? 'smooth' : 'instant' });
+  }
+
+  function jumpToSite(id) {
+    if (!sitePanels.has(id)) return;
+    const firstDevice = devicesBySite.get(id)[0];
+    centerSite(id, !fewerAnimations());
     setFocusableDevice(firstDevice.id);
     selectDevice(firstDevice.id, true);
   }
@@ -538,6 +543,11 @@
   function finishTrace() {
     activeTrace.currentLeg = activeTrace.legs.length;
     showTraceProgress();
+    if (scroller.scrollWidth > scroller.clientWidth) {
+      const destination = byId.get(activeTrace.route.at(-1));
+      inputs.site.value = destination.site;
+      centerSite(destination.site, false);
+    }
     setResult(activeTrace.success, 'pass');
     inputs.run.textContent = 'Replay trace';
   }
@@ -566,6 +576,9 @@
   function setResult(content, outcome = 'ready') {
     readout.textContent = content;
     readout.parentElement.dataset.outcome = outcome;
+    mapStatus.classList.toggle('has-fault', outcome === 'fail');
+    if (outcome === 'fail') mapStatus.textContent = content;
+    if (outcome === 'pass') mapStatus.textContent += ' ' + content;
   }
 
   function resetTrace() {
@@ -620,6 +633,21 @@
     showTraceProgress();
   }
 
+  function demonstrateFailover() {
+    const preset = presets.find(item => item.id === 'west-app');
+    inputs.preset.value = preset.id;
+    inputs.scenario.value = 'wan-failover';
+    inputs.site.value = '';
+    lab.querySelector('[data-nt-custom]').open = false;
+    usePreset(preset);
+    selectDevice(preset.from);
+    setFocusableDevice(preset.from);
+    refreshScenario();
+    scroller.focus({ preventScroll: true });
+    lab.querySelector('.nt-map-head').scrollIntoView({ block: 'start' });
+    runTrace();
+  }
+
   renderMap();
   populateControls();
   const initialDevice = devices.find(({ site, tier }) => site !== 'wan' && tier === 1);
@@ -643,6 +671,7 @@
   }
   inputs.site.addEventListener('change', () => jumpToSite(inputs.site.value));
   inputs.run.addEventListener('click', runTrace);
+  document.querySelector('[data-nt-example]').addEventListener('click', demonstrateFailover);
   map.addEventListener('keydown', moveFocus);
   if ('ResizeObserver' in window) new ResizeObserver(invalidateLayout).observe(map);
   window.addEventListener('resize', invalidateLayout);

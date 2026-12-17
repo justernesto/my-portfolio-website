@@ -68,7 +68,7 @@
         });
       });
     }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
-    $$('main section[id]').forEach(section => sectionObserver.observe(section));
+    $$('main > section[id]').forEach(section => sectionObserver.observe(section));
   }
   const progress = $('.scroll-progress');
   let ticking = false;
@@ -84,25 +84,25 @@
 
   const projects = {
     windows: {
-      title: 'Inside a Windows domain', status: 'Hands-on home lab · Windows Server 2022 / Windows 11',
+      title: 'Windows domain lab', status: 'Hands-on home lab · Windows Server 2022 / Windows 11',
       intro: 'A VMware environment for practicing identity administration, connectivity troubleshooting, and host-level security investigation.',
       tags: ['VMware', 'Active Directory', 'Group Policy', 'DNS / DHCP', 'NTFS', 'PowerShell', 'Sysmon'],
       sections: [
         ['The objective', 'Understand how a Windows domain works as a whole: identity, policy, name resolution, addressing, and the telemetry that helps explain activity on a host.'],
         ['What I practiced', ['Built an Active Directory domain with Windows 11 clients and managed users and groups.', 'Configured Group Policy, NTFS permissions, and DNS/DHCP in the lab environment.', 'Tested DNS failures and APIPA/DHCP behavior using structured troubleshooting and verification.', 'Deployed Sysmon and reviewed Event ID 1 process-creation records, including PowerShell activity, in Event Viewer.']],
         ['Why it matters in operations', 'The same methodical approach helps separate account, endpoint, and network issues during support triage. Reading host telemetry adds context when a problem needs security escalation.'],
-        ['Project context', 'Independent home lab documented in my résumé. This portfolio summarizes the work; no production incident data or raw event captures are published here.']
+        ['Example investigation', 'When a client gets a 169.254 address, I check the adapter and DHCP lease before testing DNS. A local address can point to a failed lease, even when the user describes the problem as a website outage.']
       ], links: [{ label: 'View résumé', href: 'resume.html' }]
     },
     ble: {
-      title: 'Making Bluetooth observable', status: 'Toolkit source built · October 2026',
+      title: 'Bluetooth LE toolkit', status: 'Toolkit source built · October 2026',
       intro: 'A four-tool Python workflow that moves from Bluetooth Low Energy advertisement discovery to structured GATT inventory and offline ATT analysis.',
       tags: ['Python', 'asyncio', 'Bleak', 'CoreBluetooth', 'GATT / ATT', 'tshark', 'JSONL / CSV'],
       sections: [
         ['The objective', 'Make device observations easier to collect, inspect, and compare through small, focused tools and structured output formats.'],
         ['The toolkit', ['scan_identify.py inventories advertisements, service UUIDs, manufacturer data, and RSSI as JSONL observations.', 'gatt_snapshot.py exports service, characteristic, and descriptor metadata without reading or writing characteristic values.', 'att_timeline.py uses tshark to turn PacketLogger or pcapng captures into normalized ATT event timelines and payload comparisons.', 'notify_capture.py provides optional notification recording for selected characteristics.']],
         ['What it demonstrates', 'Protocol curiosity, asynchronous Python, command-line tooling, and a preference for observable, repeatable investigation workflows.'],
-        ['Current state', 'The source toolkit and documentation exist. Captured device results, hardware validation, and a protocol reverse-engineering result are not claimed. Device identifiers and raw captures are excluded from this public portfolio.']
+        ['Project status', 'I wrote and documented the four tools. Hardware validation is still pending.']
       ], links: []
     },
     fielddesk: {
@@ -136,13 +136,13 @@
       ]
     },
     ccna: {
-      title: 'Building stronger network instincts', status: 'CCNA studies · Lab roadmap in progress · November 2026',
+      title: 'CCNA study roadmap', status: 'CCNA studies · Lab roadmap in progress · November 2026',
       intro: 'A structured study package that connects networking fundamentals with an enterprise-style Packet Tracer lab plan.',
       tags: ['Cisco IOS', 'Packet Tracer', 'VLSM', 'VLANs', 'OSPF', 'IPv6', 'NAT / PAT', 'ACLs'],
       sections: [
         ['The learning plan', ['Switching: VLANs and trunks, STP, LACP, and inter-VLAN routing.', 'Addressing and routing: VLSM, IPv6, and OSPF.', 'Network services and access: DHCP/DNS, NAT/PAT, SSH, and ACLs.', 'Troubleshooting: repeatable verification steps, fault isolation, and documented recovery.']],
         ['The capstone design', 'The package includes a staged enterprise network specification, an acceptance-test checklist, and a fault catalog. These define what to build and verify as the lab progresses.'],
-        ['Current state', 'The study and lab-design materials are authored. The package does not include generated or tested .pkt files, and the capstone acceptance tests are planned criteria rather than observed results. CCNA studies are in progress; I am not yet CCNA certified.'],
+        ['Progress', 'I’ve written the study materials, network design, and test plan. Building and testing the Packet Tracer capstone are next. I’m currently studying for the CCNA.'],
         ['Why I’m investing in it', 'A stronger understanding of switching, routing, and services supports the network diagnostics I perform in field services today.']
       ], links: []
     }
@@ -170,7 +170,8 @@
       const link = document.createElement('a'); link.className = item.secondary ? 'button secondary' : 'button primary'; link.textContent = item.label; link.href = item.href;
       link.target = '_blank'; link.rel = 'noopener noreferrer'; return link;
     }));
-    dialog.showModal(); dialog.scrollTop = 0; document.body.style.overflow = 'hidden';
+    dialog.showModal();
+    dialog.scrollTop = 0;
     $('.dialog-close', dialog).focus({ preventScroll: true });
   }
   $$('[data-open]').forEach(button => button.addEventListener('click', () => openProject(button.dataset.open, button)));
@@ -181,21 +182,25 @@
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     }
   });
-  dialog.addEventListener('close', () => { document.body.style.overflow = ''; dialogTrigger?.focus({ preventScroll: true }); });
+  dialog.addEventListener('close', () => { dialogTrigger?.focus({ preventScroll: true }); });
 
   let selectedFilter = 'all';
   const search = $('#project-search');
   const projectCards = $$('.project-card');
   const filters = $$('[data-filter]');
+  function normalizeSearch(value) {
+    return value.toLowerCase().replace(/[.\-‑–]/g, '');
+  }
+
   function filterProjects() {
-    const terms = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const terms = normalizeSearch(search.value).split(/\s+/).filter(Boolean);
     let count = 0;
     projectCards.forEach(card => {
       const categoryMatch = selectedFilter === 'all' || card.dataset.category.split(' ').includes(selectedFilter);
-      const haystack = `${card.dataset.search} ${card.textContent}`.toLowerCase();
+      const haystack = normalizeSearch(`${card.dataset.category} ${card.dataset.search} ${card.textContent}`);
       const matches = categoryMatch && terms.every(term => haystack.includes(term));
       card.hidden = !matches;
-      if (matches) { count += 1; card.classList.remove('pending'); card.classList.add('visible'); }
+      if (matches) count += 1;
     });
     $('#project-count').textContent = `Showing ${count} ${count === 1 ? 'project' : 'projects'}`;
     $('#no-results').hidden = count > 0;
@@ -207,17 +212,36 @@
     filterProjects();
   }));
   search.addEventListener('input', filterProjects);
+  // A deep link should still work when its card was filtered out.
+  function restoreProject(target) {
+    const card = projectCards.find(item => item.id && '#' + item.id === target);
+    if (card?.hidden || target === '#work') {
+      search.value = '';
+      filters[0].click();
+    }
+  }
+  document.addEventListener('click', event => {
+    const href = event.target.closest('a')?.getAttribute('href');
+    if (href?.startsWith('#')) restoreProject(href);
+  });
+  window.addEventListener('hashchange', () => {
+    const card = projectCards.find(item => item.id && '#' + item.id === location.hash);
+    if (card?.hidden) {
+      restoreProject(location.hash);
+      card.scrollIntoView();
+    }
+  });
   $('#clear-search').addEventListener('click', () => { search.value = ''; filters[0].click(); search.focus(); });
   document.addEventListener('keydown', event => {
     const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
-    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !typing && !dialog.open) { event.preventDefault(); search.focus(); }
+    if (event.key === '/' && !event.ctrlKey && !event.metaKey && !typing && !document.querySelector('dialog[open]')) { event.preventDefault(); search.focus(); }
   });
 
   const toolkitData = {
-    networks: { context: 'PRODUCTION EXPERIENCE + CONTINUED STUDY', title: 'Follow the connection.\nFind the cause.', description: 'From a physical switch port to a default gateway, I work through connectivity problems methodically and coordinate fixes with the right team.', tags: ['TCP/IP', 'VLANs', 'DNS / DHCP', 'VPN', 'UniFi', 'LAN / WAN'], evidence: 'Explore the network lab', href: '#network-lab' },
-    systems: { context: 'ENTERPRISE SUPPORT + HOME LAB', title: 'Help people get access.\nKeep the environment usable.', description: 'Windows and macOS support, Microsoft 365 accounts, identity troubleshooting, and hands-on domain administration practice in a VMware lab.', tags: ['Active Directory', 'MFA', 'Microsoft 365', 'Windows / macOS', 'Group Policy', 'VMware'], evidence: 'Explore the Windows lab', project: 'windows' },
-    security: { context: 'CYBERSECURITY CERTIFICATES + LAB PRACTICE', title: 'Look for context.\nDocument what the evidence says.', description: 'I combine disciplined support triage with security coursework and home-lab process telemetry, using logs to understand what happened on a host.', tags: ['Sysmon Event ID 1', 'Event Viewer', 'PowerShell', 'NTFS permissions', 'Triage & escalation'], evidence: 'Explore security monitoring practice', project: 'windows' },
-    ai: { context: 'LIVE PROJECTS', title: 'Make AI useful\nin everyday IT operations.', description: 'Fielddesk answers everyday support questions and can look up vendor documentation. Ops Copilot matches symptoms to 67 runbooks with verification and handoff guidance.', tags: ['Node.js', 'Groq', 'Browser search', 'Next.js', 'FastAPI', 'Gemini'], evidence: 'Explore the Ops Copilot case study', project: 'ai' }
+    networks: { context: 'FIELD SERVICES', title: 'Network troubleshooting', description: 'When a site loses connectivity, I check the physical port and VLAN, test the gateway, and work with the network team to isolate routing issues.', tags: ['TCP/IP', 'VLANs', 'DNS / DHCP', 'VPN', 'UniFi', 'LAN / WAN'], evidence: 'Explore the network lab', href: '#network-lab' },
+    systems: { context: 'ENTERPRISE SUPPORT + HOME LAB', title: 'Accounts and endpoints', description: 'Windows and macOS support, Microsoft 365 accounts, identity troubleshooting, and hands-on domain administration practice in a VMware lab.', tags: ['Active Directory', 'MFA', 'Microsoft 365', 'Windows / macOS', 'Group Policy', 'VMware'], evidence: 'Explore the Windows lab', project: 'windows' },
+    security: { context: 'CYBERSECURITY CERTIFICATES + LAB PRACTICE', title: 'Investigating endpoint activity', description: 'I combine disciplined support triage with security coursework and home-lab process telemetry, using logs to understand what happened on a host.', tags: ['Sysmon Event ID 1', 'Event Viewer', 'PowerShell', 'NTFS permissions', 'Triage & escalation'], evidence: 'Explore security monitoring practice', project: 'windows' },
+    ai: { context: 'LIVE PROJECTS', title: 'AI for IT support', description: 'Fielddesk answers everyday support questions and can look up vendor documentation. Ops Copilot matches symptoms to 67 runbooks with verification and handoff guidance.', tags: ['Node.js', 'Groq', 'Browser search', 'Next.js', 'FastAPI', 'Gemini'], evidence: 'Explore the Ops Copilot case study', project: 'ai' }
   };
   let activeToolkit = 'networks';
   const toolkitTabs = $$('[data-toolkit]');
@@ -250,7 +274,7 @@
     try {
       if (!navigator.clipboard || !window.isSecureContext) throw new Error('Clipboard unavailable');
       await navigator.clipboard.writeText('nesdancard@gmail.com');
-      status.textContent = 'Email copied. Let’s connect!';
-    } catch (_) { status.textContent = 'Select and copy: nesdancard@gmail.com'; }
+      status.textContent = 'Email address copied.';
+    } catch (_) { status.textContent = 'Select the email address above to copy it.'; }
   });
 })();

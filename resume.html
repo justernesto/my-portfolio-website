@@ -5,25 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ernesto Cardenas — Systems Administrator, Remote Field Services. Experience in IT infrastructure, enterprise support, networking, and hands-on systems labs.">
   <meta name="theme-color" content="#164f43">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
   <title>Résumé · Ernesto Cardenas</title>
   <style>
+    @font-face { font-family:"DM Sans"; src:url("assets/dm-sans.woff2") format("woff2"); font-weight:400 800; font-display:swap; }
+    @font-face { font-family:"Space Grotesk"; src:url("assets/space-grotesk.woff2") format("woff2"); font-weight:500 700; font-display:swap; }
     :root { color-scheme: light; --ink:#182b2a; --muted:#536664; --accent:#145c4b; --line:#d9e6e1; --mint:#e7f5ee; }
     * { box-sizing:border-box; }
     html { font-size:16px; }
-    body { margin:0; color:var(--ink); background:#edf3f0; font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.55; }
+    body { margin:0; color:var(--ink); background:#080e18; font-family:"DM Sans",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.55; }
     a { color:var(--accent); text-underline-offset:.2em; overflow-wrap:anywhere; }
     a:hover { text-decoration-thickness:2px; }
     a:focus-visible,button:focus-visible { outline:3px solid #16846b; outline-offset:4px; }
     .skip-link { position:fixed; top:.75rem; left:.75rem; padding:.6rem 1rem; background:white; transform:translateY(-200%); z-index:10; }
     .skip-link:focus { transform:translateY(0); }
     .toolbar { max-width:1020px; margin:1.5rem auto; padding:0 1.5rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
-    .toolbar a { font-weight:650; }
-    button { border:1px solid var(--accent); border-radius:7px; padding:.7rem 1rem; color:white; background:var(--accent); font:inherit; font-weight:650; cursor:pointer; }
-    button:hover { background:#0d4538; }
-    .sheet { max-width:972px; margin:0 auto 3rem; padding:3rem 3.5rem; border:1px solid var(--line); border-top:7px solid var(--accent); border-radius:3px; background:#fff; box-shadow:0 14px 45px #163c2e0c; }
+    .toolbar a { color:#dfeafa; font-weight:600; text-decoration:none; }
+    .toolbar a:hover { color:#70f5b4; }
+    button { border:1px solid transparent; border-radius:7px; padding:.7rem 1rem; color:#081912; background:#70f5b4; font:inherit; font-weight:650; cursor:pointer; }
+    button:hover { background:#9effcd; }
+    .sheet { max-width:972px; margin:0 auto 3rem; padding:3rem 3.5rem; border:1px solid var(--line); border-top:5px solid #70f5b4; border-radius:10px; background:#fff; box-shadow:0 14px 45px #163c2e0c; }
     header { margin-bottom:1.7rem; }
     .eyebrow { margin:0 0 .45rem; color:var(--accent); font-size:.82rem; font-weight:750; letter-spacing:.13em; text-transform:uppercase; }
-    h1 { margin:0; font-size:2.75rem; line-height:1.1; letter-spacing:-.055em; font-weight:750; }
+    h1 { font-family:'Space Grotesk',system-ui,sans-serif; margin:0; font-size:2.75rem; line-height:1.1; letter-spacing:-.055em; font-weight:750; }
     .role { margin:.7rem 0 1rem; color:var(--accent); font-size:1.08rem; font-weight:650; }
     .contact { display:flex; flex-wrap:wrap; gap:.35rem 1.1rem; margin:0; padding:0; list-style:none; color:var(--muted); font-size:.9rem; }
     section { margin-top:1.7rem; }
@@ -73,6 +77,7 @@
       .role { margin:.4rem 0 .5rem; }
       section { margin-top:1rem; }
       h2 { margin-bottom:.5rem; padding-bottom:.25rem; break-after:avoid; }
+      #skills-title { break-before:page; padding-top:.4rem; border-top:4px solid var(--accent); }
       .job { margin-bottom:.7rem; break-inside:avoid; }
       .job-top { display:flex; }
       .dates { display:inline; margin:0; }
@@ -89,7 +94,7 @@
 <body>
   <a class="skip-link" href="#resume">Skip to résumé</a>
   <div class="toolbar" aria-label="Résumé actions">
-    <a href="index.html">Back to portfolio</a>
+    <a href="index.html">← Portfolio</a>
     <button type="button" id="print-resume">Print / save as PDF</button>
   </div>
   <main class="sheet" id="resume">
@@ -107,7 +112,7 @@
 
     <section aria-labelledby="summary-title">
       <h2 id="summary-title">Professional profile</h2>
-      <p class="summary">Systems administrator and IT infrastructure professional with experience across remote field services, enterprise help desk, and multi-site network support. Supported 2,500+ Windows and macOS users at MGA Entertainment. Built Ops Copilot to help technicians find relevant runbooks, verify recovery, and document clearer handoffs.</p>
+      <p class="summary">Systems administrator supporting Carvana sites across the West region. Previously provided Tier 1/2 support for 2,500+ Windows and macOS users at MGA Entertainment. Built Fielddesk and Ops Copilot to bring AI-assisted troubleshooting, source citations, and repeatable handoffs into IT support.</p>
     </section>
 
     <section aria-labelledby="experience-title">
@@ -117,7 +122,7 @@
         <p class="employer">Carvana · Mira Loma, CA</p>
         <ul class="details">
           <li>Provide remote and onsite IT support across the West region, including Southern California, resolving hardware and network connectivity tickets.</li>
-          <li>Diagnose switch port status, VLAN assignments, default gateway reachability, and routing issues; coordinate fixes with the network team.</li>
+          <li>Diagnose switch port status, VLAN assignments, default gateway reachability, and routing issues and coordinate fixes with the network team.</li>
           <li>Stage IT equipment for new site installations and travel to locations requiring hands-on support.</li>
         </ul>
       </article>
@@ -127,7 +132,7 @@
         <ul class="details">
           <li>Restored endpoint, POS, and network service across multiple sites by isolating device, switch, VLAN, WAN, and wireless faults.</li>
           <li>Installed and maintained UniFi switches, gateways, PoE access points, IP cameras, cabling, and network hardware.</li>
-          <li>Used NinjaOne to support Qtroller software hosting Docker containers for the license plate recognition server; authored Confluence support documentation and coordinated with remote teams.</li>
+          <li>Used NinjaOne to support Qtroller software hosting Docker containers for the license plate recognition server. Authored Confluence support documentation and coordinated with remote teams.</li>
         </ul>
       </article>
       <article class="job">
@@ -142,7 +147,7 @@
         <div class="job-top"><h3>Warehouse IT Support</h3><span class="dates">June 2023 – December 2023</span></div>
         <p class="employer">Partners Personnel</p>
         <ul class="details">
-          <li>Supported 100+ users, workstations, Zebra printers, RF scanners, and network access; coordinated equipment deployments, updates, and escalations with corporate IT.</li>
+          <li>Supported 100+ users, workstations, Zebra printers, RF scanners, and network access. Coordinated equipment deployments, updates, and escalations with corporate IT.</li>
         </ul>
       </article>
     </section>
@@ -165,7 +170,7 @@
       </article>
       <article class="project">
         <h3>Hubspace BLE Lab Toolkit <span class="project-status">· Source implementation</span></h3>
-        <p>Built a toolkit for exploring Bluetooth Low Energy device discovery and interaction. Source is implemented; captured device results and hardware validation are not claimed.</p>
+        <p>Wrote four Python tools to inventory Bluetooth Low Energy advertisements and GATT metadata, record notifications, and analyze offline ATT events with tshark. Hardware validation is pending.</p>
       </article>
       <article class="project">
         <h3>Fielddesk <span class="project-status">· Live IT support chatbot</span></h3>
@@ -177,7 +182,7 @@
       </article>
       <article class="project">
         <h3>Multi-site network lab <span class="project-status">· Interactive simulation</span></h3>
-        <p>Modeled a campus, two branches, and a data center with redundant WAN paths, routing, switching, and shared services. Built a browser simulator for path tracing, device inspection, and outage scenarios. <a href="index.html#network-lab">Explore the topology</a></p>
+        <p>Built a browser simulator with 30 devices across a campus, two branches, and a data center. Added animated packet traces, device inspection, and outage scenarios for WAN, DNS, and core switch failures. <a href="index.html#network-lab">Explore the topology</a></p>
       </article>
     </section>
 
@@ -186,11 +191,11 @@
       <ul class="credential-list">
         <li><strong>Microsoft Cybersecurity Analyst Professional Certificate</strong><br><span>Microsoft / Coursera · September 2026</span></li>
         <li><strong>Google Cybersecurity Professional Certificate</strong><br><span>Google / Coursera · September 2026</span></li>
-        <li><strong>Cisco CCNA</strong> <span class="learning">Studies in progress · Not yet certified</span></li>
-        <li><strong>Computer Science coursework · Georgia Institute of Technology</strong><br><span>2018–2020 · No degree awarded</span></li>
+        <li><strong>Cisco CCNA</strong> <span class="learning">Studies in progress</span></li>
+        <li><strong>Computer Science coursework · Georgia Institute of Technology</strong><br><span>2018–2020</span></li>
       </ul>
     </section>
-    <footer>Portfolio and lab details: <a href="index.html">Ernesto Cardenas · Portfolio</a></footer>
+    <footer><a href="index.html">Explore projects and case studies on my portfolio</a></footer>
   </main>
   <script>
     document.getElementById('print-resume').addEventListener('click', function () { window.print(); });

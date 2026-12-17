@@ -3,148 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d12">
-  <meta name="description" content="Ernesto Cardenas — Systems Administrator at Carvana. IT infrastructure, network troubleshooting, hands-on security labs, and a passion for AI integration with IT operations.">
-  <meta property="og:title" content="Ernesto Cardenas | IT Infrastructure & AI Integration">
-  <meta property="og:description" content="Explore Fielddesk, Ops Copilot, and an interactive multi-site network lab built by Ernesto Cardenas.">
+  <meta name="theme-color" content="#080e18">
+  <title>Ernesto Cardenas | Systems Administrator &amp; IT Projects</title>
+  <meta name="description" content="Ernesto Cardenas, Systems Administrator at Carvana in Southern California. Explore AI tools for IT support, an interactive network lab, and hands-on systems projects.">
+  <link rel="canonical" href="https://justernesto.github.io/my-portfolio-website/">
+  <meta property="og:title" content="Ernesto Cardenas | Systems Administrator">
+  <meta property="og:description" content="Try Fielddesk and Ops Copilot, trace a network outage, and explore my work in IT infrastructure and AI.">
   <meta property="og:type" content="website">
-  <title>Ernesto Cardenas | Systems, Networks & AI</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="showcase.css?v=2">
-  <link rel="stylesheet" href="network.css?v=3">
-  <script src="portfolio.js?v=4" defer></script>
+  <meta property="og:url" content="https://justernesto.github.io/my-portfolio-website/">
+  <meta property="og:image" content="https://justernesto.github.io/my-portfolio-website/assets/workstation.webp">
+  <meta property="og:image:alt" content="A pixel art workstation looking out over the mountains at night.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="preload" href="assets/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="showcase.css?v=5">
+  <link rel="stylesheet" href="network.css?v=5">
   <script src="network-model.js" defer></script>
-  <script src="network.js?v=3" defer></script>
+  <script src="portfolio.js?v=5" defer></script>
+  <script src="network.js?v=5" defer></script>
+  <script src="terminal.js" defer></script>
+  <noscript>
+    <style>
+      .js-only, [data-open], .work-controls, #motion-toggle, .menu-toggle, .toolkit-tabs, .nt-tools, .nt-incident, .nt-map-head, .nt-scroll, .nt-readouts { display: none !important; }
+      #navigation { display: flex; position: static; flex-wrap: wrap; }
+      .header-inner { height: auto; min-height: 72px; flex-wrap: wrap; padding-block: 12px; }
+      .site-header { position: static; }
+    </style>
+  </noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#home" aria-label="Ernesto Cardenas, home"><span class="brand-mark" aria-hidden="true">ec<span>.</span></span><span class="brand-name">Ernesto Cardenas</span></a>
+      <a class="brand" href="#home" aria-label="Ernesto Cardenas, home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 63 25" fill="currentColor"><path d="M0 0h22v5H6v5h13v5H6v5h16v5H0zm30 0h17v5H32v15h15v5H30v-3h-4V3h4z"/><path fill="var(--mint)" d="M50 20h13v5H50z"/></svg></span></a>
       <button class="menu-toggle icon-button" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Open navigation"><span></span><span></span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#work">Work & labs</a><a href="#network-lab">Topology</a><a href="#experience">Experience</a><a href="#toolkit">Toolkit</a><a href="#about">About</a>
-        <a href="#contact" class="nav-contact">Let’s connect</a>
+        <a href="#work">Projects</a>
+        <a href="#network-lab">Network lab</a>
+        <a href="#experience">Experience</a>
+        <a href="#toolkit">Skills</a>
+        <a href="#about">About</a>
       </nav>
-      <button id="motion-toggle" class="icon-button motion-toggle" type="button" aria-pressed="false" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg></button>
+      <a class="nav-contact" href="#contact">Get in touch <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
     </div>
   </header>
   <main id="main">
-    <section id="home" class="hero container">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="small-line" aria-hidden="true"></span> IT INFRASTRUCTURE × AI INTEGRATION</p>
-        <h1>Reliable systems.<br><span class="accent">Human impact.</span></h1>
-        <p class="hero-intro">I’m <strong>Ernesto Cardenas</strong>, a Systems Administrator connecting people, infrastructure, and better ways of working.</p>
-        <p class="hero-detail">I troubleshoot networks in the field and build tools for IT operations, including a multi-site network simulator, Fielddesk, and Ops Copilot.</p>
-        <div class="hero-actions"><a class="button primary" href="#work">Explore my work</a><a class="button secondary" href="resume.html" target="_blank" rel="noopener">View résumé <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="5" y="2" width="10" height="16" rx="2"/><path d="M8 7h4M8 10h4M8 13h3"/></svg></a></div>
-        <div class="hero-meta"><span>Currently at <strong>Carvana</strong></span><span>San Bernardino, CA</span></div>
-      </div>
-      <div class="hero-visual">
-        <figure class="hero-network">
-          <figcaption><p>Interactive infrastructure lab</p><h2>Explore a multi-site network</h2></figcaption>
-          <div class="hero-network-map" aria-hidden="true">
-            <div class="hero-backbone">WAN backbone</div>
-            <div class="hero-branch">HQ campus<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
-            <div class="hero-branch">West branch<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
-            <div class="hero-branch">East branch<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
-            <div class="hero-branch">Data center<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
+    <section id="home" class="hero" aria-labelledby="name">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <h1 id="name">Ernesto<br>Cardenas<span class="accent">.</span></h1>
+          <p class="hero-role"><span aria-hidden="true">&gt;</span> Systems Administrator<span class="caret" aria-hidden="true"></span></p>
+          <p class="hero-intro">I keep sites connected at <strong>Carvana</strong> and build AI tools that help IT teams troubleshoot issues and hand off incidents.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#work">View projects <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+            <a class="button secondary" href="resume.html" target="_blank" rel="noopener">View résumé <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
           </div>
-          <div class="hero-network-footer">
-            <p>Four sites · WAN failover · Service outages</p>
-            <a class="button secondary" href="#network-lab">Open topology lab</a>
+          <div class="hero-meta">
+            <a href="https://github.com/justernesto" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.11.77-.25.77-.55v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.74.39-1.23.71-1.52-2.51-.28-5.15-1.25-5.15-5.58 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.16-1.46 3.1-1.16 3.1-1.16.62 1.55.24 2.69.12 2.98a4.36 4.36 0 0 1 1.16 3.04c0 4.34-2.65 5.29-5.17 5.57.4.35.76 1.04.76 2.11v3.1c0 .3.21.66.78.55A11.3 11.3 0 0 0 12 .9Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/nescardenas" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2.8 6.4a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5ZM5.3 18.9h3V9.7h-3v9.2Zm5.1 0h2.94v-4.56c0-1.2.22-2.37 1.74-2.37 1.48 0 1.5 1.38 1.5 2.45v4.48h2.94v-5.06c0-2.48-.54-4.39-3.44-4.39-1.39 0-2.33.76-2.71 1.49h-.04V9.7H10.4v9.2Z"/></svg></a>
+            <a href="mailto:nesdancard@gmail.com" aria-label="Email Ernesto" title="Email Ernesto"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg></a>
+            <span class="location"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg> San Bernardino, CA</span>
           </div>
-        </figure>
+        </div>
+        <div class="workstation">
+          <img src="assets/workstation.webp" width="1536" height="1024" alt="A retro computer and network switches overlooking the Southern California mountains at night." fetchpriority="high">
+          <div class="night-lights" aria-hidden="true">
+            <i class="star"></i><i class="star"></i><i class="star"></i>
+            <i class="lamp-glow"></i><i class="activity-led"></i><i class="activity-led"></i>
+            <i class="steam"></i><i class="steam"></i>
+          </div>
+          <button class="screen-button js-only" aria-haspopup="dialog" aria-label="Open portfolio terminal" type="button">
+            <span>Open terminal</span>
+          </button>
+        </div>
+        <button id="motion-toggle" class="icon-button" type="button" aria-pressed="false" aria-label="Pause animation" title="Pause animation">
+          <svg class="icon pause-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="2.8"/></svg>
+          <svg class="icon play-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8z" fill="currentColor"/></svg>
+        </button>
       </div>
-      <div class="hero-bottom"><span class="mono">A practical mindset. An experimental spirit.</span><a href="#work">Scroll to explore <span class="scroll-cue" aria-hidden="true"></span></a></div>
     </section>
 
-    <section class="proof-strip" aria-label="Career highlights"><div class="container proof-grid">
-      <div><span class="proof-label">CURRENT FOCUS</span><p>Systems administration<br><strong>& remote field services</strong></p></div>
-      <div><span class="proof-label">ENTERPRISE EXPERIENCE</span><p><strong>2,500+ users supported</strong><br>Windows & macOS at MGA</p></div>
-      <div><span class="proof-label">CONTINUOUS LEARNING</span><p><strong>Google + Microsoft</strong><br>Cybersecurity certificates</p></div>
-      <div><span class="proof-label">WHAT’S NEXT</span><p><strong>AI-assisted operations</strong><br>CCNA studies in progress</p></div>
-    </div></section>
-
-    <section id="work" class="section container">
-      <div class="section-heading reveal"><div><p class="eyebrow">BUILD. BREAK. UNDERSTAND.</p><h2>Curiosity, put to work<span class="accent">.</span></h2></div><p>Try a live project, then explore the design choices and lab work behind it.</p></div>
-      <div class="work-controls">
-        <div class="filters" role="group" aria-label="Filter projects"><button type="button" class="filter active" data-filter="all" aria-pressed="true">All work <span>6</span></button><button type="button" class="filter" data-filter="systems" aria-pressed="false">Systems & security</button><button type="button" class="filter" data-filter="networking" aria-pressed="false">Networking</button><button type="button" class="filter" data-filter="ai" aria-pressed="false">AI & automation</button></div>
-        <label class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg><span class="sr-only">Search projects or technologies</span><input id="project-search" type="search" placeholder="Find a skill or project" autocomplete="off"><kbd aria-hidden="true">/</kbd></label>
+    <section id="work" class="section container" aria-labelledby="work-title">
+      <div class="work-heading">
+        <h2 id="work-title">Projects &amp; labs<span class="accent">.</span></h2>
+        <div class="work-controls">
+          <div class="filters" role="group" aria-label="Filter projects">
+            <button type="button" class="filter active" data-filter="all" aria-pressed="true">All <span>6</span></button>
+            <button type="button" class="filter" data-filter="ai" aria-pressed="false">AI tools</button>
+            <button type="button" class="filter" data-filter="networking" aria-pressed="false">Networking</button>
+            <button type="button" class="filter" data-filter="systems" aria-pressed="false">Systems</button>
+          </div>
+          <label class="search-box">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <span class="sr-only">Search projects or technologies</span>
+            <input id="project-search" type="search" placeholder="Search skills" autocomplete="off" aria-keyshortcuts="/">
+            <kbd aria-hidden="true">/</kbd>
+          </label>
+        </div>
       </div>
-      <p id="project-count" class="sr-only" role="status" aria-live="polite">Showing 6 projects</p>
+      <p id="project-count" class="sr-only" role="status">Showing 6 projects</p>
       <div class="project-grid">
-        <article id="fielddesk" class="project-card featured-project reveal" data-project="fielddesk" data-category="ai" data-search="Fielddesk IT support chatbot help desk service desk troubleshooting Groq Node.js Vercel browser search web search documentation citations conversational memory devices keyboard printing Wi-Fi connectivity apps accounts VPN">
-          <figure class="ops-screenshot fielddesk-screenshot">
-            <img src="assets/fielddesk-live.jpg" alt="Fielddesk’s live IT support workspace with a chat input, conversation sidebar, and six common issue starters." width="1360" height="900" loading="lazy" decoding="async">
-          </figure>
+        <article id="fielddesk" class="project-card featured-project" data-project="fielddesk" data-category="ai" data-search="Fielddesk IT support chatbot help desk service desk troubleshooting Groq Node.js Vercel browser search web search documentation citations conversational memory devices keyboard printing Wi-Fi connectivity apps accounts VPN">
+          <a href="https://fielddesk-silk.vercel.app/" class="preview-link" aria-label="Open Fielddesk workspace" target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <figure class="ops-screenshot fielddesk-screenshot">
+              <img src="assets/fielddesk-live.jpg" alt="Fielddesk’s live IT support workspace with a chat input, conversation sidebar, and six common issue starters." width="1360" height="900" loading="lazy" decoding="async">
+            </figure>
+          </a>
           <div class="project-content">
-            <div class="project-meta"><span>Featured project · Live demo</span><span class="project-date">Web search &amp; citations</span></div>
-            <h3>Fielddesk</h3>
-            <p>Describe an IT issue and get step-by-step checks. Fielddesk looks up documentation when a detail needs verification, links the sources it uses, and carries the symptom and prior checks into follow-up questions.</p>
-            <div class="tags"><span>Node.js</span><span>Groq</span><span>Browser search</span><span>Vercel</span></div>
+            <div class="project-title"><h3>Fielddesk</h3><span>AI support chat</span></div>
+            <p>A support chatbot that remembers what you’ve tried and links to vendor documentation when a fix needs verification.</p>
+            <div class="tags"><span>Node.js</span><span>Groq</span><span>Web search</span><span>Vercel</span></div>
             <div class="showcase-actions">
-              <a class="button primary" href="https://fielddesk-silk.vercel.app/" target="_blank" rel="noopener noreferrer">Try Fielddesk</a>
-              <button class="text-button detail-button" type="button" data-open="fielddesk" aria-haspopup="dialog">Read the Fielddesk case study <span aria-hidden="true">+</span></button>
+              <a class="demo-link" href="https://fielddesk-silk.vercel.app/" target="_blank" rel="noopener noreferrer">Open Fielddesk <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <button class="text-button detail-button" type="button" data-open="fielddesk" aria-haspopup="dialog" aria-label="Read the Fielddesk case study">Case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
             </div>
-            <p class="demo-note">Try a sample issue with a device, Wi-Fi, printing, an app, an account, or a VPN.</p>
           </div>
         </article>
-        <article id="ops-copilot" class="project-card featured-project reveal" data-project="ai" data-category="ai" data-search="Ops Copilot AI Agents Next.js React TypeScript Python Gemini FastAPI Docker Compose Vercel runbook symptom search topic filter VPN DNS Wi-Fi DHCP MFA SSO identity endpoint mobile remote desktop printing backup recovery email incident security help desk service desk triage ticket handoff automation">
-          <figure class="ops-screenshot">
-            <img src="assets/ops-copilot-runbooks.jpg" alt="Ops Copilot workspace with four starter scenarios and a 67-runbook library with search and topic filters." width="1280" height="840" loading="lazy" decoding="async">
-          </figure>
+        <article id="ops-copilot" class="project-card featured-project" data-project="ai" data-category="ai" data-search="Ops Copilot AI Agents Next.js React TypeScript Python Gemini FastAPI Docker Compose Vercel runbook symptom search topic filter VPN DNS Wi-Fi DHCP MFA SSO identity endpoint mobile remote desktop printing backup recovery email incident security help desk service desk triage ticket handoff automation">
+          <a href="https://ai-agents-omega-nine.vercel.app/" class="preview-link" aria-label="Open Ops Copilot workspace" target="_blank" rel="noopener noreferrer" tabindex="-1">
+            <figure class="ops-screenshot">
+              <img src="assets/ops-copilot-runbooks.jpg" alt="Ops Copilot workspace with four starter scenarios and a 67-runbook library with search and topic filters." width="1280" height="840" loading="lazy" decoding="async">
+            </figure>
+          </a>
           <div class="project-content">
-            <div class="project-meta"><span>Featured project · Live demo</span><span class="project-date">67 runbooks · 11 topics</span></div>
-            <h3>Ops Copilot</h3>
-            <p>Describe an IT issue or search the runbook library by symptom. Ops Copilot surfaces the relevant guide, walks you through troubleshooting and verification, and shows what to document for the next technician.</p>
-            <div class="tags"><span>Next.js</span><span>FastAPI</span><span>Gemini</span><span>Docker Compose</span></div>
+            <div class="project-title"><h3>Ops Copilot</h3><span>Runbook assistant</span></div>
+            <p>An IT triage assistant that matches symptoms to 67 runbooks across 11 topics, then walks technicians through checks and handoffs.</p>
+            <div class="tags"><span>Next.js</span><span>FastAPI</span><span>Gemini</span><span>Docker</span></div>
             <div class="showcase-actions">
-              <a class="button primary" href="https://ai-agents-omega-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Try Ops Copilot</a>
-              <button class="text-button detail-button" type="button" data-open="ai" aria-haspopup="dialog">Read the case study <span aria-hidden="true">+</span></button>
-              <a class="text-link" href="https://github.com/justernesto/ai-agents" target="_blank" rel="noopener noreferrer">GitHub source</a>
+              <a class="demo-link" href="https://ai-agents-omega-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Open Ops Copilot <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+              <button class="text-button detail-button" type="button" data-open="ai" aria-haspopup="dialog" aria-label="Read the Ops Copilot case study">Case study <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+              <a class="source-link" href="https://github.com/justernesto/ai-agents" target="_blank" rel="noopener noreferrer" aria-label="Ops Copilot source on GitHub" title="GitHub source"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .9a11.3 11.3 0 0 0-3.57 22c.57.11.77-.25.77-.55v-2.1c-3.14.68-3.8-1.34-3.8-1.34-.52-1.31-1.26-1.66-1.26-1.66-1.03-.7.08-.69.08-.69 1.13.08 1.73 1.17 1.73 1.17 1 1.73 2.64 1.23 3.29.94.1-.74.39-1.23.71-1.52-2.51-.28-5.15-1.25-5.15-5.58 0-1.24.44-2.25 1.16-3.04-.12-.29-.5-1.43.11-2.98 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.66 0c2.16-1.46 3.1-1.16 3.1-1.16.62 1.55.24 2.69.12 2.98a4.36 4.36 0 0 1 1.16 3.04c0 4.34-2.65 5.29-5.17 5.57.4.35.76 1.04.76 2.11v3.1c0 .3.21.66.78.55A11.3 11.3 0 0 0 12 .9Z"/></svg></a>
             </div>
-            <p class="demo-note">Start in your browser without an account or API key. Choose “Connect configured API” to try Gemini.</p>
           </div>
         </article>
-        <article class="project-card reveal" data-project="windows" data-category="systems networking" data-search="windows server vmware active directory gpo group policy powershell sysmon event viewer dns dhcp identity security monitoring ntfs">
-          <div class="project-art art-windows" aria-hidden="true"><div class="window-art"><div class="window-top"><span></span><span></span><span></span><b>identity & telemetry</b></div><div class="directory-root"><span class="mini-icon">AD</span><div>LAB.DOMAIN<small>Windows Server 2022</small></div></div><div class="directory-branches"><span>Users & groups</span><span>Group Policy</span><span>Event ID 1</span></div><div class="terminal-line"><span>PS</span> Get-WinEvent <i class="terminal-caret"></i></div></div><span class="art-corner">SYSTEMS / SECURITY</span></div>
-          <div class="project-content"><div class="project-meta"><span>Hands-on home lab</span><span class="project-date">Windows + identity</span></div><h3>Inside a Windows domain</h3><p>Building the environment, managing access, and learning what endpoint activity leaves behind.</p><div class="tags"><span>Active Directory</span><span>Sysmon</span><span>PowerShell</span></div><button class="project-open text-button" type="button" data-open="windows" aria-haspopup="dialog">Explore the lab <span aria-hidden="true">+</span></button></div>
-        </article>
-        <article class="project-card reveal" data-project="ble" data-category="systems networking" data-search="bluetooth ble bleak python asyncio corebluetooth gatt inventory att tshark wireshark protocol security macos">
-          <div class="project-art art-ble" aria-hidden="true"><div class="signal-orbit orbit-one"></div><div class="signal-orbit orbit-two"></div><div class="signal-orbit orbit-three"></div><svg class="bluetooth-glyph" viewBox="0 0 60 90" fill="none" stroke="currentColor" stroke-width="3"><path d="M29 5v80l24-22L8 25M29 5l24 22L8 65"/></svg><span class="signal-tag signal-tag-one">ADVERTISEMENT</span><span class="signal-tag signal-tag-two">GATT METADATA</span><span class="art-corner">WIRELESS / PYTHON</span></div>
-          <div class="project-content"><div class="project-meta"><span>Toolkit built</span><span class="project-date">October 2026</span></div><h3>Making Bluetooth observable</h3><p>A Python toolkit for BLE discovery, GATT inventory, and offline ATT protocol analysis.</p><div class="tags"><span>Python</span><span>Bleak</span><span>tshark</span></div><button class="project-open text-button" type="button" data-open="ble" aria-haspopup="dialog">Explore the toolkit <span aria-hidden="true">+</span></button></div>
-        </article>
-        <article class="project-card reveal" data-project="topology" data-category="networking systems" data-search="multi site enterprise topology simulator network router redundancy switching wireless access point firewall VLAN DNS identity WAN failover branch isolation data center">
-          <div class="hero-network-map network-project-art" aria-hidden="true">
-            <div class="hero-backbone">WAN backbone</div>
-            <div class="hero-branch">HQ campus<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
-            <div class="hero-branch">West branch<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
-            <div class="hero-branch">East branch<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
-            <div class="hero-branch">Data center<span class="hero-device-preview"><i></i><i></i><i></i></span></div>
-          </div>
+        <article class="project-card lab-card" data-project="windows" data-category="systems" data-search="windows server vmware active directory gpo group policy powershell sysmon event viewer dns dhcp identity security monitoring ntfs">
+          <div class="lab-art" aria-hidden="true"></div>
           <div class="project-content">
-            <div class="project-meta"><span>Interactive simulation</span><span class="project-date">Network infrastructure</span></div>
+            <h3>Windows domain lab</h3>
+            <p>Manage access in Active Directory and investigate process activity with Sysmon.</p>
+            <button class="project-open text-button" aria-label="Explore lab — Windows domain lab" type="button" data-open="windows" aria-haspopup="dialog">Explore lab <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </article>
+        <article class="project-card lab-card" data-project="ble" data-category="systems" data-search="bluetooth ble bleak python asyncio corebluetooth gatt inventory att tshark wireshark protocol security macos">
+          <div class="lab-art" aria-hidden="true"></div>
+          <div class="project-content">
+            <h3>Bluetooth LE toolkit</h3>
+            <p>Four Python tools for device discovery, GATT inventory, and offline packet analysis.</p>
+            <button class="project-open text-button" aria-label="Explore toolkit — Bluetooth LE toolkit" type="button" data-open="ble" aria-haspopup="dialog">Explore toolkit <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
+        </article>
+        <article class="project-card lab-card" data-project="topology" data-category="networking" data-search="multi site enterprise topology simulator network router redundancy switching wireless access point firewall VLAN DNS identity WAN failover branch isolation data center">
+          <div class="lab-art" aria-hidden="true"></div>
+          <div class="project-content">
             <h3>Multi-site network lab</h3>
-            <p>Trace a request from a branch endpoint to a data center service. Change the outage scenario and see which paths are still available.</p>
-            <div class="tags"><span>Routing &amp; switching</span><span>WAN resiliency</span><span>VLANs</span></div>
-            <a class="project-open text-link" href="#network-lab">Open the lab</a>
+            <p>Follow a packet through four sites and see how the route changes when a circuit fails.</p>
+            <a class="project-open text-link" href="#network-lab">Open network lab <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
           </div>
         </article>
-        <article class="project-card reveal" data-project="ccna" data-category="networking" data-search="cisco ccna packet tracer networking roadmap switching routing vlan trunks vlsm subnetting ospf ipv6 nat acl dhcp stp lacp ios">
-          <div class="project-art art-network" aria-hidden="true"><svg viewBox="0 0 540 240" fill="none"><g stroke="currentColor" stroke-opacity=".35"><path d="M85 120h130m110 0h130M270 55v130M215 120l55-65 55 65-55 65-55-65Z"/><path d="M85 90v60m370-60v60M240 55h60m-60 130h60" stroke-dasharray="4 6"/></g><g fill="#0d1c26" stroke="currentColor"><rect x="45" y="100" width="80" height="40" rx="8"/><rect x="235" y="100" width="70" height="40" rx="8"/><rect x="415" y="100" width="80" height="40" rx="8"/><circle cx="270" cy="55" r="15"/><circle cx="270" cy="185" r="15"/></g><g fill="currentColor" font-family="monospace" font-size="11" text-anchor="middle"><text x="85" y="124">VLAN 10</text><text x="270" y="124">ROUTER</text><text x="455" y="124">VLAN 20</text></g></svg><span class="network-badge">LEARNING IN PROGRESS</span><span class="art-corner">SWITCHING / ROUTING</span></div>
-          <div class="project-content"><div class="project-meta"><span>Study roadmap · in progress</span><span class="project-date">November 2026</span></div><h3>Building stronger network instincts</h3><p>A structured CCNA lab roadmap connecting switching, routing, services, and troubleshooting.</p><div class="tags"><span>Cisco IOS</span><span>Packet Tracer</span><span>VLANs / OSPF</span></div><button class="project-open text-button" type="button" data-open="ccna" aria-haspopup="dialog">Explore the roadmap <span aria-hidden="true">+</span></button></div>
+        <article class="project-card lab-card" data-project="ccna" data-category="networking" data-search="cisco ccna packet tracer networking roadmap switching routing vlan trunks vlsm subnetting ospf ipv6 nat acl dhcp stp lacp ios">
+          <div class="lab-art" aria-hidden="true"></div>
+          <div class="project-content">
+            <h3>CCNA study roadmap</h3>
+            <p>My Packet Tracer lab plan for switching, routing, network services, and fault isolation.</p>
+            <button class="project-open text-button" aria-label="View roadmap — CCNA study roadmap" type="button" data-open="ccna" aria-haspopup="dialog">View roadmap <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+          </div>
         </article>
       </div>
-      <div id="no-results" class="empty-state" hidden><h3>No matching projects yet.</h3><p>Try “Python,” “networking,” or “Active Directory.”</p><button id="clear-search" class="button secondary" type="button">Show all work</button></div>
-      <noscript><p class="note">Project summaries are available above. Enable JavaScript for filters, case studies, and the interactive network demo.</p></noscript>
+      <div id="no-results" class="empty-state" hidden>
+        <h3>No matching projects</h3>
+        <p>Try Python, networking, or Active Directory.</p>
+        <button id="clear-search" class="button secondary" type="button">Show all projects</button>
+      </div>
+      <noscript><p class="note">Enable JavaScript to filter projects, read case studies, and run the network simulation.</p></noscript>
     </section>
 
     <section id="network-lab" class="section container network-lab" aria-labelledby="network-lab-title">
       <div class="section-heading">
-        <div><p class="eyebrow">INTERACTIVE INFRASTRUCTURE LAB</p><h2 id="network-lab-title">Multi-site network topology<span class="accent">.</span></h2></div>
-        <p>Explore four fictional sites, trace a route, and see how the network responds to an outage.</p>
+        <div>
+          <p class="eyebrow">Interactive simulation</p>
+          <h2 id="network-lab-title">Network lab<span class="accent">.</span></h2>
+          <p>Trace a packet across four fictional sites. Inspect any of the 30 devices or take a link offline to see where traffic goes.</p>
+        </div>
+        <button class="button secondary js-only" type="button" data-nt-example>Try a WAN outage <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
       </div>
       <div class="nt-lab" data-network-topology>
         <div class="nt-tools">
@@ -220,35 +263,99 @@
         <noscript><p class="nt-static">This simulation needs JavaScript. The four sites share redundant WAN paths, with local switching and centralized services in the data center.</p></noscript>
       </div>
       <div class="lab-next">
-        <p><strong>Turn the outage into a handoff.</strong> Search Ops Copilot’s runbooks for a DNS failure, a VPN issue, or a widespread outage, then see what you’d record for the next technician.</p>
-        <a class="button secondary" href="https://ai-agents-omega-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Open Ops Copilot</a>
+        <p><strong>How would you hand off this incident?</strong> Open the incident handoff example in Ops Copilot to plan what to record for the next technician.</p>
+        <a class="text-link" href="https://ai-agents-omega-nine.vercel.app/" target="_blank" rel="noopener noreferrer">Open Ops Copilot <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
       </div>
     </section>
 
-    <section id="experience" class="section section-tinted"><div class="container experience-layout">
-      <div class="section-heading reveal"><div><p class="eyebrow">FROM THE SERVICE DESK TO THE SITE</p><h2>Built in the<br>real world<span class="accent">.</span></h2></div><p>Keeping people connected takes technical care, clear communication, and a willingness to get hands-on.</p><a class="text-link" href="resume.html" target="_blank" rel="noopener">Read the full résumé</a></div>
+    <section id="experience" class="section section-tinted">
+      <div class="container experience-layout">
+        <div class="section-heading">
+          <div>
+            <h2>Experience<span class="accent">.</span></h2>
+            <p>I started out supporting warehouse teams, then moved into enterprise support and multi-site infrastructure. At MGA Entertainment, our help desk supported over 2,500 Windows and macOS users.</p>
+            <a class="text-link" href="resume.html" target="_blank" rel="noopener">View full résumé <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+          </div>
+        </div>
       <div class="timeline">
-        <details class="experience-item reveal" open><summary><span class="timeline-marker" aria-hidden="true"></span><span class="experience-summary"><span class="experience-date">OCT 2026 — PRESENT <span class="current-label">Current</span></span><strong>Carvana</strong><span>Systems Administrator, Remote Field Services</span></span><span class="details-symbol" aria-hidden="true">+</span></summary><div class="experience-body"><p>Remote and onsite IT support for the West region, including Southern California.</p><ul><li>Resolve hardware and connectivity tickets, with onsite support when needed.</li><li>Diagnose switch ports, VLAN assignments, gateway reachability, and routing issues with the network team.</li><li>Stage IT equipment for new site deployments.</li></ul><div class="tags"><span>Field services</span><span>Network diagnostics</span><span>Deployments</span></div></div></details>
-        <details class="experience-item reveal"><summary><span class="timeline-marker" aria-hidden="true"></span><span class="experience-summary"><span class="experience-date">MAY 2025 — SEP 2026</span><strong>Quick Quack Car Wash</strong><span>IT Field Technician · Infrastructure & Network Support</span></span><span class="details-symbol" aria-hidden="true">+</span></summary><div class="experience-body"><p>Multi-site infrastructure support where network reliability directly supports day-to-day operations.</p><ul><li>Troubleshot endpoint, POS, VLAN, WAN, and wireless issues.</li><li>Installed and maintained UniFi switches, gateways, PoE access points, IP cameras, and cabling.</li><li>Used NinjaOne to support Qtroller software hosting Docker containers for the license plate recognition server.</li><li>Created Confluence support documentation and coordinated onsite fixes with remote teams.</li></ul></div></details>
-        <details class="experience-item reveal"><summary><span class="timeline-marker" aria-hidden="true"></span><span class="experience-summary"><span class="experience-date">DEC 2023 — APR 2025</span><strong>MGA Entertainment</strong><span>Network Support Engineer · Enterprise Help Desk</span></span><span class="details-symbol" aria-hidden="true">+</span></summary><div class="experience-body"><p>Tier 1/2 support for an environment serving 2,500+ Windows and macOS users.</p><ul><li>Resolved workstation, application, identity, and network access issues.</li><li>Supported Microsoft 365 accounts and troubleshot Active Directory, MFA, VPN, DNS, and DHCP.</li><li>Documented investigations, escalations, and support handoffs in Freshservice.</li></ul></div></details>
+        <details class="experience-item reveal" open><summary><span class="timeline-marker" aria-hidden="true"></span><span class="experience-summary"><span class="experience-date">OCT 2026 — PRESENT <span class="current-label">Current</span></span><strong>Carvana</strong><span>Systems Administrator, Remote Field Services</span></span><span class="details-symbol" aria-hidden="true">+</span></summary><div class="experience-body"><p>I support Carvana locations across the West region, including Southern California.</p><ul><li>Resolve hardware and connectivity tickets, with onsite support when needed.</li><li>Diagnose switch ports, VLAN assignments, gateway reachability, and routing issues with the network team.</li><li>Stage IT equipment for new site deployments.</li></ul><div class="tags"><span>Field services</span><span>Network diagnostics</span><span>Deployments</span></div></div></details>
+        <details class="experience-item reveal"><summary><span class="timeline-marker" aria-hidden="true"></span><span class="experience-summary"><span class="experience-date">MAY 2025 — SEP 2026</span><strong>Quick Quack Car Wash</strong><span>IT Field Technician · Infrastructure & Network Support</span></span><span class="details-symbol" aria-hidden="true">+</span></summary><div class="experience-body"><p>I kept point-of-sale systems, cameras, and network equipment working across multiple locations.</p><ul><li>Troubleshot endpoint, POS, VLAN, WAN, and wireless issues.</li><li>Installed and maintained UniFi switches, gateways, PoE access points, IP cameras, and cabling.</li><li>Used NinjaOne to support Qtroller software hosting Docker containers for the license plate recognition server.</li><li>Created Confluence support documentation and coordinated onsite fixes with remote teams.</li></ul></div></details>
+        <details class="experience-item reveal"><summary><span class="timeline-marker" aria-hidden="true"></span><span class="experience-summary"><span class="experience-date">DEC 2023 — APR 2025</span><strong>MGA Entertainment</strong><span>Network Support Engineer · Enterprise Help Desk</span></span><span class="details-symbol" aria-hidden="true">+</span></summary><div class="experience-body"><p>Tier 1/2 support for 2,500+ Windows and macOS users.</p><ul><li>Resolved workstation, application, identity, and network access issues.</li><li>Supported Microsoft 365 accounts and troubleshot Active Directory, MFA, VPN, DNS, and DHCP.</li><li>Documented investigations, escalations, and support handoffs in Freshservice.</li></ul></div></details>
         <details class="experience-item reveal"><summary><span class="timeline-marker" aria-hidden="true"></span><span class="experience-summary"><span class="experience-date">JUN 2023 — DEC 2023</span><strong>Partners Personnel</strong><span>Warehouse IT Support</span></span><span class="details-symbol" aria-hidden="true">+</span></summary><div class="experience-body"><p>Onsite support for 100+ warehouse users, workstations, Zebra printers, RF scanners, and connectivity, with deployment and escalation coordination.</p></div></details>
       </div>
-    </div></section>
-
-    <section id="toolkit" class="section container">
-      <div class="section-heading reveal"><div><p class="eyebrow">TOOLS WITH A PURPOSE</p><h2>The way I work<span class="accent">.</span></h2></div><p>Select a discipline to see the tools,<br>the context, and the supporting work.</p></div>
-      <div class="toolkit-layout reveal"><div class="toolkit-tabs" role="tablist" aria-label="Technical disciplines"><button id="tab-networks" role="tab" aria-selected="true" aria-controls="toolkit-panel" data-toolkit="networks">Networks & infrastructure <span aria-hidden="true">+</span></button><button id="tab-systems" role="tab" tabindex="-1" aria-selected="false" aria-controls="toolkit-panel" data-toolkit="systems">Systems & identity <span aria-hidden="true">+</span></button><button id="tab-security" role="tab" tabindex="-1" aria-selected="false" aria-controls="toolkit-panel" data-toolkit="security">Security & investigation <span aria-hidden="true">+</span></button><button id="tab-ai" role="tab" tabindex="-1" aria-selected="false" aria-controls="toolkit-panel" data-toolkit="ai">AI & automation <span aria-hidden="true">+</span></button></div><div id="toolkit-panel" class="toolkit-panel" role="tabpanel" aria-labelledby="tab-networks" tabindex="0"><p class="eyebrow" id="toolkit-context">PRODUCTION EXPERIENCE + CONTINUED STUDY</p><h3 id="toolkit-title">Follow the connection.<br>Find the cause.</h3><p id="toolkit-description">From a physical switch port to a default gateway, I work through connectivity problems methodically and coordinate fixes with the right team.</p><div class="tags large-tags" id="toolkit-tags"><span>TCP/IP</span><span>VLANs</span><span>DNS / DHCP</span><span>VPN</span><span>UniFi</span><span>LAN / WAN</span></div><a id="toolkit-evidence" class="text-link" href="#network-lab">Explore the network lab</a></div></div>
+      </div>
     </section>
 
-    <section id="about" class="section section-tinted"><div class="container about-layout">
-      <div class="about-copy reveal"><p class="eyebrow">A LITTLE MORE HUMAN</p><h2>Always troubleshooting.<br><span class="accent">Always learning.</span></h2><p>I enjoy the moment a complicated problem starts to make sense. That curiosity has taken me from warehouse devices and enterprise support to field infrastructure, Windows security labs, and Bluetooth tooling.</p><p>I’m especially passionate about <strong>integrating AI with IT operations</strong>. I built Ops Copilot to make troubleshooting knowledge easier to find and apply. Its searchable runbook library gives technicians a place to start, and Gemini can prioritize the checks while keeping the source visible.</p><p>My approach is to understand the issue, verify the fix, and leave useful documentation for whoever comes next.</p><a class="text-link" href="https://www.linkedin.com/in/nescardenas" target="_blank" rel="noopener noreferrer">Get to know me on LinkedIn</a></div>
-      <div class="learning-panel reveal"><p class="eyebrow">LEARNING THAT BUILDS ON EXPERIENCE</p><div class="credential"><span class="credential-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Microsoft Cybersecurity Analyst</h3><p>Professional Certificate · Microsoft / Coursera</p><span>Completed September 2026</span></div></div><div class="credential"><span class="credential-icon" aria-hidden="true">G</span><div><h3>Google Cybersecurity</h3><p>Professional Certificate · Google / Coursera</p><span>Completed September 2026</span></div></div><div class="credential"><span class="credential-icon mono" aria-hidden="true">&lt;/&gt;</span><div><h3>Cisco CCNA studies</h3><p>Switching, routing & network fundamentals</p><span class="study-status">In progress</span></div></div><div class="education-note"><h3>Georgia Institute of Technology</h3><p>Computer Science coursework · 2018–2020<br>Coursework only; no degree awarded.</p></div></div>
-    </div></section>
+    <section id="toolkit" class="section container">
+      <div class="section-heading"><h2>Technical skills<span class="accent">.</span></h2></div>
+      <div class="toolkit-layout reveal"><div class="toolkit-tabs" role="tablist" aria-orientation="vertical" aria-label="Technical disciplines"><button id="tab-networks" role="tab" aria-selected="true" aria-controls="toolkit-panel" data-toolkit="networks">Networks & infrastructure <span aria-hidden="true">+</span></button><button id="tab-systems" role="tab" tabindex="-1" aria-selected="false" aria-controls="toolkit-panel" data-toolkit="systems">Systems & identity <span aria-hidden="true">+</span></button><button id="tab-security" role="tab" tabindex="-1" aria-selected="false" aria-controls="toolkit-panel" data-toolkit="security">Security & investigation <span aria-hidden="true">+</span></button><button id="tab-ai" role="tab" tabindex="-1" aria-selected="false" aria-controls="toolkit-panel" data-toolkit="ai">AI & automation <span aria-hidden="true">+</span></button></div><div id="toolkit-panel" class="toolkit-panel" role="tabpanel" aria-labelledby="tab-networks" tabindex="0"><p class="eyebrow" id="toolkit-context">FIELD SERVICES</p><h3 id="toolkit-title">Network troubleshooting</h3><p id="toolkit-description">When a site loses connectivity, I check the physical port and VLAN, test the gateway, and work with the network team to isolate routing issues.</p><div class="tags large-tags" id="toolkit-tags"><span>TCP/IP</span><span>VLANs</span><span>DNS / DHCP</span><span>VPN</span><span>UniFi</span><span>LAN / WAN</span></div><a id="toolkit-evidence" class="text-link" href="#network-lab">Explore the network lab</a></div></div>
+    </section>
 
-    <section id="contact" class="section container contact-section reveal"><p class="eyebrow">LET’S BUILD SOMETHING THAT WORKS</p><h2>Your next technical challenge.<br><span class="accent">My kind of conversation.</span></h2><p>I’d love to connect about systems administration, infrastructure support, and opportunities to bring AI into everyday IT operations.</p><div class="contact-actions"><a class="button primary" href="mailto:nesdancard@gmail.com">Start a conversation</a><a class="button secondary" href="https://www.linkedin.com/in/nescardenas" target="_blank" rel="noopener noreferrer">Connect on LinkedIn</a></div><div class="email-line"><a href="mailto:nesdancard@gmail.com">nesdancard@gmail.com</a><button id="copy-email" class="text-button" type="button" aria-label="Copy email address">Copy email <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M12 4V3H3v9h1"/></svg></button></div><p id="copy-status" class="copy-status" role="status" aria-live="polite"></p></section>
+    <section id="about" class="section section-tinted">
+      <div class="container about-layout">
+        <div class="about-copy">
+          <h2>About me<span class="accent">.</span></h2>
+          <p>I’m a systems administrator based in San Bernardino, California. My favorite part of field work is piecing together what happened between a user saying “I can’t connect” and the switch port, account, or service behind it.</p>
+          <p>I’m especially interested in bringing <strong>AI into IT operations</strong>. I built Fielddesk to help people work through a problem one check at a time. For technicians working across shifts, I built Ops Copilot around searchable runbooks and clear handoffs.</p>
+          <p>Outside of work, I practice routing and switching for the CCNA and explore Windows security in my home lab.</p>
+          <a class="text-link" href="https://www.linkedin.com/in/nescardenas" target="_blank" rel="noopener noreferrer">Connect on LinkedIn <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+        </div>
+      <div class="learning-panel reveal"><p class="eyebrow">CREDENTIALS &amp; EDUCATION</p><div class="credential"><span class="credential-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Z"/><path d="m8 12 3 3 5-6"/></svg></span><div><h3>Microsoft Cybersecurity Analyst</h3><p>Professional Certificate · Microsoft / Coursera</p><span>Completed September 2026</span></div></div><div class="credential"><span class="credential-icon" aria-hidden="true">G</span><div><h3>Google Cybersecurity</h3><p>Professional Certificate · Google / Coursera</p><span>Completed September 2026</span></div></div><div class="credential"><span class="credential-icon mono" aria-hidden="true">&lt;/&gt;</span><div><h3>Cisco CCNA studies</h3><p>Switching, routing & network fundamentals</p><span class="study-status">In progress</span></div></div><div class="education-note"><h3>Georgia Institute of Technology</h3><p>Computer Science coursework · 2018–2020</p></div></div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container contact-section">
+      <div>
+        <h2>Get in touch<span class="accent">.</span></h2>
+        <p>Have a role or project in mind? I’d love to talk about infrastructure, systems administration, or AI for IT support.</p>
+      </div>
+      <div class="contact-actions">
+        <a class="button primary" href="mailto:nesdancard@gmail.com"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></svg> Email me</a>
+        <a class="button secondary" href="https://www.linkedin.com/in/nescardenas" target="_blank" rel="noopener noreferrer"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2.8 6.4a1.75 1.75 0 1 0 0-3.5 1.75 1.75 0 0 0 0 3.5ZM5.3 18.9h3V9.7h-3v9.2Zm5.1 0h2.94v-4.56c0-1.2.22-2.37 1.74-2.37 1.48 0 1.5 1.38 1.5 2.45v4.48h2.94v-5.06c0-2.48-.54-4.39-3.44-4.39-1.39 0-2.33.76-2.71 1.49h-.04V9.7H10.4v9.2Z"/></svg> LinkedIn</a>
+        <div class="email-line">
+          <a href="mailto:nesdancard@gmail.com">nesdancard@gmail.com</a>
+          <button id="copy-email" type="button" class="text-button js-only" aria-label="Copy email address">Copy</button>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-inner"><div><a class="brand-mark" href="#home" aria-label="Back to top">ec<span>.</span></a><p>Ernesto Cardenas <span>© <span id="year">2026</span></span></p></div><div class="footer-links"><a href="https://github.com/justernesto" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/nescardenas" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="resume.html" target="_blank" rel="noopener">Résumé</a><a href="#home">Back to top</a></div></div></footer>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a href="#home" aria-label="Ernesto Cardenas, back to top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 63 25" fill="currentColor"><path d="M0 0h22v5H6v5h13v5H6v5h16v5H0zm30 0h17v5H32v15h15v5H30v-3h-4V3h4z"/><path fill="var(--mint)" d="M50 20h13v5H50z"/></svg></span></a>
+      <p>© <span id="year">2026</span> Ernesto Cardenas</p>
+      <div class="footer-links">
+        <a href="https://github.com/justernesto" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/nescardenas" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="resume.html" target="_blank" rel="noopener">Résumé</a>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
 
-  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">BEHIND THE PROJECT</span><button class="icon-button dialog-close" type="button" aria-label="Close project details">×</button></div><div class="dialog-body"><p id="dialog-status" class="dialog-status"></p><h2 id="dialog-title"></h2><p id="dialog-intro" class="dialog-intro"></p><div id="dialog-tags" class="tags"></div><div id="dialog-sections"></div><div id="dialog-links" class="dialog-links"></div></div></dialog>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">PROJECT NOTES</span><button class="icon-button dialog-close" type="button" aria-label="Close project details"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="dialog-body"><p id="dialog-status" class="dialog-status"></p><h2 id="dialog-title"></h2><p id="dialog-intro" class="dialog-intro"></p><div id="dialog-tags" class="tags"></div><div id="dialog-sections"></div><div id="dialog-links" class="dialog-links"></div></div></dialog>
+
+  <dialog id="terminal" aria-labelledby="terminal-title">
+    <div class="dialog-top">
+      <h2 id="terminal-title"><span aria-hidden="true">&gt;_</span> Portfolio terminal</h2>
+      <button class="icon-button" type="button" aria-label="Close terminal"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="terminal-body">
+      <p>Choose a command or type <strong>help</strong> to get started.</p>
+      <div class="commands" aria-label="Quick commands" role="group">
+        <button type="button">whoami</button>
+        <button type="button">projects</button>
+        <button type="button">trace</button>
+        <button type="button">experience</button>
+        <button type="button">contact</button>
+      </div>
+      <div class="terminal-log" role="log" aria-label="Command history" tabindex="0"></div>
+      <form id="terminal-form">
+        <label for="command">ernesto<span>@portfolio</span> ~ $</label>
+        <input type="text" id="command" aria-label="Portfolio command" spellcheck="false" autocapitalize="none" autocomplete="off" maxlength="50">
+        <button type="submit" aria-label="Run command">↵</button>
+      </form>
+    </div>
+  </dialog>
 </body>
 </html>
